@@ -1,9 +1,12 @@
 import { C17 } from '../circuit/c17';
 import { truthTable } from '../circuit/netlist';
+import { TINY_INSERTED, tinyExample } from '../circuit/tiny';
 import { h, panelIntro, threatModel } from './dom';
 
 export function renderIntroPanel(root: HTMLElement): void {
   const tt = truthTable(C17, []);
+  const ex = tinyExample();
+  const correct = ex.keys.filter((k) => k.correct).map((k) => k.key);
   root.replaceChildren(
     panelIntro(
       'What logic locking is',
@@ -17,6 +20,33 @@ export function renderIntroPanel(root: HTMLElement): void {
       h('li', { role: 'listitem' }, h('strong', {}, 'The foundry. '), 'Receives the locked netlist — every gate, key gates included — and makes the chips. It is the adversary here.'),
       h('li', { role: 'listitem' }, h('strong', {}, 'The activated chip. '), 'A finished chip with the key loaded, sold on the open market. Anyone, the foundry included, can buy one and try inputs on it.'),
     ),
+    h('h3', {}, 'Five words first'),
+    h('dl', { class: 'readout glossary', id: 'wh-glossary' },
+      h('dt', {}, 'Netlist'), h('dd', {}, 'The list of every gate in a circuit and the wires between them: the design file the foundry receives.'),
+      h('dt', {}, 'Gate'), h('dd', {}, 'One small Boolean function, such as NAND or XOR, on one or two wires.'),
+      h('dt', {}, 'Input'), h('dd', {}, 'A wire the outside world drives: a pin of the chip.'),
+      h('dt', {}, 'Key'), h('dd', {}, 'Extra inputs that only the designer sets, one bit per key gate, loaded when the chip is activated.'),
+      h('dt', {}, 'Output'), h('dd', {}, 'A wire the outside world reads. Two circuits are equivalent when every input gives the same outputs.')),
+    h('h3', {}, 'Equivalent is not identical: a four-key example'),
+    h('p', {}, 'One NAND gate, locked with two key gates: w = NAND(A, B), then t = XOR(w, K0), then Y = XNOR(t, K1). The designer inserts the key ', h('code', {}, TINY_INSERTED), '. Here is what every key makes the circuit compute:'),
+    h(
+      'div',
+      { class: 'table-wrap', role: 'region', 'aria-label': 'Every key of the four-key example', tabindex: '0' },
+      h(
+        'table',
+        { class: 'compare-table truth', id: 'wh-tiny' },
+        h('caption', { class: 'sr-caption' }, 'Output Y for each input A B under each key, and the design’s own NAND'),
+        h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'A B'), h('th', { scope: 'col' }, 'Design: NAND'), ...ex.keys.map((k) => h('th', { scope: 'col' }, `Key ${k.key}`)))),
+        h('tbody', {},
+          ...[0, 1, 2, 3].map((r) => h('tr', {},
+            h('th', { scope: 'row' }, h('code', {}, r.toString(2).padStart(2, '0'))),
+            h('td', {}, h('code', {}, ex.design[r])),
+            ...ex.keys.map((k) => h('td', { 'data-key': k.key }, h('code', {}, k.outputs[r]))))),
+          h('tr', {}, h('th', { scope: 'row' }, 'Same as the design?'), h('td', {}, '—'),
+            ...ex.keys.map((k) => h('td', { 'data-correct': String(k.correct) }, k.correct ? '✓ yes' : '✕ no')))),
+      ),
+    ),
+    h('p', { id: 'wh-tiny-count' }, `Key space: ${ex.keys.length} keys. Behaviours (equivalence classes): ${ex.classes}. The keys ${correct.join(' and ')} both compute NAND, so no input, and so no question to a working chip, can tell them apart. An attack that only watches inputs and outputs can find the class, not the inserted key. The SAT attack in exhibit 03 counts both numbers as it runs: keys left, and behaviours left.`),
     h('p', {}, 'The lab locks the smallest benchmark circuit there is, ISCAS-85 c17, and then plays the foundry: with the locked netlist and one activated chip, a SAT solver recovers a key that works (exhibits 02 to 04). Exhibit 05 adds the countermeasures that made that attack slow, and removes them again; exhibit 06 says what none of this settles.'),
     h(
       'details',

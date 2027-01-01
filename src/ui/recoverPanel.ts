@@ -6,6 +6,7 @@ import { checkRecovered } from '../attack/recover';
 import { SatAttack } from '../attack/satattack';
 import { design, onDesign, setDesign } from './state';
 import { checkRow, evidenceRetired, h, panelIntro, rawData, select, selectWrap, threatModel, verdict } from './dom';
+import { INCONCLUSIVE, scopeLine, statusVerdict } from './status';
 
 export const NEGATIVE_CLAIM = 'The recovered key unlocks this chip’s function. It is not necessarily the key the designer inserted — functional equivalence is all the oracle can certify.';
 export const FIXTURE = { wires: 'N16, N16', key: [1, 1] as Bit[] };
@@ -30,10 +31,10 @@ export function renderRecoverPanel(root: HTMLElement): void {
     if (s.status !== 'done') {
       const v =
         s.status === 'nothing'
-          ? verdict('alarm', 'NOTHING TO RECOVER — exhibit 02’s circuit has no key gates.')
+          ? statusVerdict('nothing', 'alarm', 'NOTHING TO RECOVER: exhibit 02’s circuit has no key gates.')
           : s.status === 'inconsistent'
-            ? verdict('alarm', `NO KEY — the solver proved that no key reproduces all ${s.queries} of the chip’s answers. The chip is not a fixed function of this netlist.`)
-            : verdict('alarm', 'NOT FINISHED WITHIN THE BUDGET — no key is reported.');
+            ? statusVerdict('inconsistent', 'alarm', `NO KEY — the solver proved that no key reproduces all ${s.queries} of the chip’s answers. The chip is not a fixed function of this netlist.`)
+            : statusVerdict('budget', 'alarm', `NOT FINISHED WITHIN THE BUDGET. ${INCONCLUSIVE}`);
       v.setAttribute('data-verdict', s.status);
       out.replaceChildren(head, v);
       return;
@@ -56,6 +57,7 @@ export function renderRecoverPanel(root: HTMLElement): void {
           ? verdict('pass', 'FUNCTIONALLY CORRECT — and, this time, bit for bit the inserted key')
           : verdict('alarm', `NOT FUNCTIONALLY CORRECT — the key the solver returned is wrong on ${c.total - c.agree} of ${c.total} inputs. The answers it was built from did not all come from one function.`);
     v.setAttribute('data-verdict', c.verdict);
+    v.setAttribute('data-status', 'done');
     out.replaceChildren(
       head,
       h('ul', { class: 'check-list', id: 'rc-checks', role: 'list', 'aria-label': 'The checks on the recovered key' }, ...checks.map((k) => checkRow(k.ok, k.text, k.key))),
@@ -113,6 +115,7 @@ export function renderRecoverPanel(root: HTMLElement): void {
     ),
     h('fieldset', { class: 'controls' }, h('legend', {}, 'Run and judge'), h('div', { class: 'control' }, h('label', { for: 'rc-oracle' }, 'Oracle'), selectWrap(oracleSel)), h('div', { class: 'action-row' }, run, fixture)),
     out,
+    scopeLine('rc-scope'),
     threatModel({
       attacker: 'As in exhibit 03: the locked netlist and one activated chip.',
       access: 'The chip’s input and output pins. The comparison with c17 on this page is the designer’s check, which the attacker cannot make.',

@@ -19,3 +19,5 @@ the disposition. All five sources were read from the owner's Drive copies.
 | Yasin et al. | SPS breaks Anti-SAT within minutes | §1 contributions | Matches | No change |
 | Engels, Hoffmann, Paar, ePrint 2019/796 (EP2019-0796) | Two invasive vectors: probing the (static) key register; minimal mask modification | §VI | Matches | No change |
 | Engels et al. | No scheme, with or without a key preprocessor, protects against a malicious foundry; “most likely never be secure” | Abstract, §VIII, Table III | Matches; one quotation of 10 words | No change |
+| Page (exhibit 03 threat model) | “c17 has 32 inputs” | — | Wrong: c17 has 5 inputs and 32 input patterns (found during the 2027-01-01 review) | Corrected to “5 inputs (32 input patterns)” |
+

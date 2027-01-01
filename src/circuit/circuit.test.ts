@@ -106,3 +106,22 @@ describe('c17 and its netlist', () => {
     expect(() => evaluate(C17, [1, 0], [])).toThrow(/Expected 5 input bits/);
   });
 });
+
+// Review of 2027-01-01, finding L3. Expected by hand: Y = NAND(A, B) ⊕ K0 ⊕ K1 ⊕ 1.
+// NAND over rows 00, 01, 10, 11 is 1110; keys 01 and 10 keep it, keys 00 and 11 invert it to 0001.
+describe('review L3: the four-key example', () => {
+  it('review L3: four keys, two behaviours — 01 (inserted) and 10 both compute NAND, 00 and 11 compute AND', async () => {
+    const { tinyExample, TINY, TINY_INSERTED } = await import('./tiny');
+    const ex = tinyExample();
+    expect(ex.design).toBe('1110');
+    expect(ex.keys.map((k) => [k.key, k.outputs, k.correct])).toEqual([
+      ['00', '0001', false],
+      ['01', '1110', true],
+      ['10', '1110', true],
+      ['11', '0001', false],
+    ]);
+    expect(ex.classes).toBe(2);
+    expect(TINY_INSERTED).toBe('01');
+    expect(validate(TINY).map((g) => g.out)).toEqual(['w', 't', 'Y']);
+  });
+});

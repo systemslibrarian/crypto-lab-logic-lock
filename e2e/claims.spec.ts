@@ -136,6 +136,96 @@ test.describe('displayed claims', () => {
     expect((await raw<{ key: string | null; iterations: number }>(page, 'at-raw'))).toMatchObject({ key: null, iterations: 2 });
   });
 
+  test('review L2: every attack status has its own label, announced once — in progress, finished, inconsistent, inconclusive, nothing', async ({ page }) => {
+    const LABELS: Record<string, string> = {
+      running: 'In progress',
+      done: 'Finished: a functionally equivalent key',
+      inconsistent: 'Inconsistent: no key fits every answer',
+      budget: 'Inconclusive: the budget ran out',
+      nothing: 'Nothing to attack',
+    };
+    // Exactly one status verdict in the region, announced (role=status inside aria-live), opening with its own label and no other.
+    const only = async (region: string, status: string): Promise<void> => {
+      const out = page.locator(region);
+      await expect(out.locator('[data-status]')).toHaveCount(1);
+      const v = out.locator(`[data-status="${status}"]`);
+      await expect(v).toHaveAttribute('role', 'status');
+      await expect(v.locator('.status-label')).toHaveText(LABELS[status]);
+      const text = (await v.textContent()) ?? '';
+      for (const [k, l] of Object.entries(LABELS)) if (k !== status) expect(text).not.toContain(l);
+    };
+    await boot(page, 'dark');
+    await lockWith(page, 'N1, N3, N11, N16, N19, N23', '011010');
+    await openTab(page, /The SAT attack/);
+    await expect(page.locator('#at-out')).toHaveAttribute('aria-live', 'polite');
+    await only('#at-out', 'running');
+    await page.locator('#at-step').click();
+    await only('#at-out', 'running');
+    await page.locator('#at-run').click();
+    await only('#at-out', 'done');
+    await expect(page.locator('#at-out [data-status="done"]')).toContainText('It matches the modelled function; it need not be the inserted key.');
+    await page.locator('#at-oracle').selectOption('tampered');
+    await page.locator('#at-run').click();
+    await only('#at-out', 'inconsistent');
+    await page.locator('#at-oracle').selectOption('honest');
+    await page.locator('#at-budget').selectOption('2');
+    await page.locator('#at-run').click();
+    await only('#at-out', 'budget');
+    await expect(page.locator('#at-out [data-status="budget"]')).toContainText('not evidence that the lock is safe');
+    expect((await raw<{ key: string | null }>(page, 'at-raw')).key).toBeNull();
+    // The recovered-key exhibit uses the same labels for the runs that give no key.
+    await openTab(page, /The recovered key/);
+    await page.locator('#rc-oracle').selectOption('tampered');
+    await only('#rc-out', 'inconsistent');
+    // Point functions: SARLock with n = 5 needs 31 DIPs, so a 16-iteration budget is inconclusive.
+    await openTab(page, /Point functions/);
+    await page.locator('#pf-block').selectOption('sarlock');
+    await page.locator('#pf-n').selectOption('5');
+    await page.locator('#pf-budget').selectOption('16');
+    await page.locator('#pf-run').click();
+    await only('#pf-out', 'budget');
+    // No key gates: nothing to attack.
+    await lockWith(page, '', '');
+    await openTab(page, /The SAT attack/);
+    await page.locator('#at-reset').click();
+    await only('#at-out', 'nothing');
+  });
+
+  test('review L1 and L3: the scope line beside every count, and the four-key example re-derived before any solver statistic', async ({ page }) => {
+    await boot(page, 'dark');
+    // L3: the example, evaluated here from its written formula: Y = XNOR(XOR(NAND(A, B), K0), K1).
+    const table = page.locator('#wh-tiny');
+    await expect(table).toBeVisible();
+    const y = (a: number, b: number, k0: number, k1: number): number => 1 ^ ((1 - (a & b)) ^ k0 ^ k1);
+    const keys = ['00', '01', '10', '11'];
+    const cols = new Set<string>();
+    for (const key of keys) {
+      const want = [0, 1, 2, 3].map((r) => String(y(r >> 1, r & 1, Number(key[0]), Number(key[1])))).join('');
+      cols.add(want);
+      const got = (await table.locator(`td[data-key="${key}"]`).allTextContents()).join('');
+      expect(got, key).toBe(want);
+      await expect(table.locator('td[data-correct]').nth(keys.indexOf(key))).toHaveAttribute('data-correct', String(want === '1110'));
+    }
+    expect(cols.size).toBe(2);
+    await expect(page.locator('#wh-tiny-count')).toContainText(`Key space: 4 keys. Behaviours (equivalence classes): ${cols.size}. The keys 01 and 10 both compute NAND`);
+    await expect(page.locator('#wh-glossary dt')).toHaveText(['Netlist', 'Gate', 'Input', 'Key', 'Output']);
+    // The example comes before the c17 table and before any exhibit with solver counts.
+    expect(await page.evaluate(() => {
+      const ex = document.getElementById('wh-tiny')!;
+      const c17 = document.getElementById('wh-c17')!;
+      return (ex.compareDocumentPosition(c17) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    })).toBe(true);
+    // L1: the scope line sits beside the counts in exhibits 03, 04 and 05.
+    for (const [tab, id] of [[/The SAT attack/, 'at-scope'], [/The recovered key/, 'rc-scope'], [/Point functions/, 'pf-scope']] as const) {
+      await openTab(page, tab);
+      const line = page.locator(`#${id}`);
+      await expect(line).toBeVisible();
+      await expect(line).toContainText('Small educational circuit.');
+      await expect(line).toContainText('c17 has 5 inputs and 6 gates, and the chip is simulated');
+      await expect(line).toContainText('production chips, real fabrication processes or obfuscated commercial netlists');
+    }
+  });
+
   test('retirement: a new circuit retires the attack; re-selecting the same oracle keeps it', async ({ page }) => {
     await boot(page, 'dark');
     await lockWith(page, 'N1, N7', '10');

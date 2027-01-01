@@ -166,6 +166,48 @@ export const MUTATIONS = [
     replace: '--text-dim: #4a525c;',
     owner: A11Y,
   },
+  {
+    id: 'M20', what: 'review L2: the budget status wears the finished label',
+    file: 'src/ui/status.ts',
+    anchor: "  budget: 'Inconclusive: the budget ran out',",
+    replace: "  budget: 'Finished: a functionally equivalent key',",
+    owner: CLAIM('review L2: every attack status has its own label, announced once'),
+  },
+  {
+    id: 'M21', what: 'review L2: the inconclusive sentence dropped (a timeout read as a result)',
+    file: 'src/ui/status.ts',
+    anchor: "export const INCONCLUSIVE = 'This is not a result, and not evidence that the lock is safe: no key is reported.';",
+    replace: "export const INCONCLUSIVE = 'No key is reported.';",
+    owner: CLAIM('review L2: every attack status has its own label, announced once'),
+  },
+  {
+    id: 'M22', what: 'review L2: verdicts no longer name their status',
+    file: 'src/ui/status.ts',
+    anchor: "  v.setAttribute('data-status', status);\n",
+    replace: '',
+    owner: CLAIM('review L2: every attack status has its own label, announced once'),
+  },
+  {
+    id: 'M23', what: 'review L3: behaviours counted among the correct keys only',
+    file: 'src/circuit/tiny.ts',
+    anchor: '  return { design, keys, classes: new Set(keys.map((k) => k.outputs)).size };',
+    replace: '  return { design, keys, classes: new Set(keys.filter((k) => k.correct).map((k) => k.outputs)).size };',
+    owner: CLAIM('review L1 and L3: the scope line beside every count'),
+  },
+  {
+    id: 'M24', what: 'review L3: the example’s second key gate evaluated as XOR',
+    file: 'src/circuit/tiny.ts',
+    anchor: "    { out: 'Y', type: 'XNOR', ins: ['t', 'K1'], role: 'key' },",
+    replace: "    { out: 'Y', type: 'XOR', ins: ['t', 'K1'], role: 'key' },",
+    owner: UNIT('review L3: four keys, two behaviours'),
+  },
+  {
+    id: 'M25', what: 'review L1: the scope line dropped from the attack exhibit',
+    file: 'src/ui/attackPanel.ts',
+    anchor: "    scopeLine('at-scope'),",
+    replace: "    scopeLine('at-scope-gone'),",
+    owner: CLAIM('review L1 and L3: the scope line beside every count'),
+  },
 ];
 
 // Vitest colours its summary even through a pipe, and the colour codes sit between

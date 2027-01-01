@@ -3,7 +3,8 @@ import { keyBits, toBench } from '../circuit/netlist';
 import { chipOracle, tamperedOracle, type Oracle } from '../attack/oracle';
 import { ENUMERATE_UP_TO, SatAttack, type AttackState, type DipStep } from '../attack/satattack';
 import { design, onDesign } from './state';
-import { evidenceRetired, h, note, panelIntro, rawData, select, selectWrap, threatModel, verdict } from './dom';
+import { evidenceRetired, h, note, panelIntro, rawData, select, selectWrap, threatModel } from './dom';
+import { EQUIVALENT_NOT_IDENTICAL, INCONCLUSIVE, scopeLine, statusVerdict } from './status';
 
 const bits = (b: readonly number[]): string => b.join('');
 
@@ -49,17 +50,18 @@ export function keySpaceMap(id: string, consistent: readonly boolean[], ruledAt:
   return svg;
 }
 
-export function statusVerdict(s: AttackState, oracle: Oracle): HTMLElement {
+export function attackVerdict(s: AttackState, oracle: Oracle): HTMLElement {
+  const n = (k: number, one: string, many: string): string => `${k} ${k === 1 ? one : many}`;
   const v =
     s.status === 'done'
-      ? verdict('pass', `NO DISTINGUISHING INPUT LEFT after ${s.iterations} DIP${s.iterations === 1 ? '' : 's'} and ${s.queries} quer${s.queries === 1 ? 'y' : 'ies'}: every key still consistent behaves the same. The solver’s key: ${bits(s.key!)}.`)
+      ? statusVerdict('done', 'pass', `NO DISTINGUISHING INPUT LEFT after ${n(s.iterations, 'DIP', 'DIPs')} and ${n(s.queries, 'query', 'queries')}: every key still consistent behaves the same. The solver’s key: ${bits(s.key!)}. ${EQUIVALENT_NOT_IDENTICAL} Exhibit 04 checks.`)
       : s.status === 'inconsistent'
-        ? verdict('alarm', `UNSAT — no key reproduces all ${s.queries} answers. The oracle is not a fixed function this netlist computes with any one key (${oracle.label}).`)
+        ? statusVerdict('inconsistent', 'alarm', `UNSAT — no key reproduces all ${s.queries} answers. The oracle is not a fixed function this netlist computes with any one key (${oracle.label}).`)
         : s.status === 'budget'
-          ? verdict('alarm', `NOT FINISHED WITHIN THE BUDGET — ${s.iterations} iterations run. This is not a result: no key is reported.`)
+          ? statusVerdict('budget', 'alarm', `NOT FINISHED WITHIN THE BUDGET after ${s.iterations} iterations. ${INCONCLUSIVE}`)
           : s.status === 'nothing'
-            ? verdict('alarm', 'NOTHING TO ATTACK — the netlist has no key inputs.')
-            : h('div', { class: 'verdict verdict-info', role: 'status' }, h('span', { class: 'verdict-icon', 'aria-hidden': 'true' }, '…'), h('span', {}, `IN PROGRESS — ${s.iterations} DIP${s.iterations === 1 ? '' : 's'} so far. Press “Next iteration” to ask the solver for another.`));
+            ? statusVerdict('nothing', 'alarm', 'NOTHING TO ATTACK: the netlist has no key inputs.')
+            : statusVerdict('running', 'info', `${n(s.iterations, 'DIP', 'DIPs')} so far. Press “Next iteration” to ask the solver for another.`);
   v.setAttribute('data-verdict', s.status === 'done' && s.iterations === 0 ? 'no-dip' : s.status);
   return v;
 }
@@ -121,7 +123,7 @@ export function renderAttackPanel(root: HTMLElement): void {
     const last = s.steps.at(-1);
     const keyLen = L.netlist.keys.length;
     out.replaceChildren(
-      statusVerdict(s, oracle),
+      attackVerdict(s, oracle),
       last
         ? h(
             'div',
@@ -195,13 +197,14 @@ export function renderAttackPanel(root: HTMLElement): void {
     ),
     circuit,
     out,
+    scopeLine('at-scope'),
     note('info', 'The solver is a small CDCL solver written for this lab (src/sat/solver.ts), with a fixed decision order so runs repeat exactly. Every DIP it returns is evaluated again on the circuit before the chip is asked, and the keys left are counted by trying every key, independently of the solver.'),
     threatModel({
       attacker: 'The foundry: it holds the locked netlist and chooses every input it applies.',
       access: 'One activated chip, as a black box: input in, output out. No probing, no scan chain, no view of the key register.',
       trusted: 'That the chip computes one fixed function (the tampered control breaks exactly this), and that the netlist is the one fabricated.',
       success: 'No DIP remains, and the solver returns a key that reproduces every answer.',
-      notShown: 'Cost on real designs: c17 has 32 inputs and at most 256 keys here. How many DIPs a large design needs is a research question, not something this page measures.',
+      notShown: 'Cost on real designs: c17 has 5 inputs (32 input patterns) and at most 256 keys here. How many DIPs a large design needs is a research question, not something this page measures.',
     }),
   );
   start();

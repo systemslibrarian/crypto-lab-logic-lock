@@ -6,6 +6,7 @@ import { chipOracle } from '../attack/oracle';
 import { satAttack, type AttackState } from '../attack/satattack';
 import { randomBits } from './state';
 import { evidenceRetired, h, note, panelIntro, rawData, select, selectWrap, threatModel, verdict } from './dom';
+import { INCONCLUSIVE, scopeLine, STATUS_LABEL, statusVerdict } from './status';
 
 const bits = (b: readonly number[]): string => b.join('');
 const isCorrect = (cm: Countermeasure, n: number, ks: readonly Bit[]) => (k: Bit[]): boolean =>
@@ -44,10 +45,10 @@ export function renderPointPanel(root: HTMLElement): void {
     const xs = satAttack(xl.netlist, chipOracle(xl.netlist, xl.key));
     let v: HTMLElement;
     if (s.status === 'budget') {
-      v = verdict('alarm', `NOT FINISHED WITHIN THE BUDGET — ${s.iterations} DIPs used and keys still in play. This block needs ${expected}; no key is reported.`);
+      v = statusVerdict('budget', 'alarm', `NOT FINISHED WITHIN THE BUDGET — ${s.iterations} DIPs used and keys still in play. This block needs ${expected}. ${INCONCLUSIVE}`);
     } else if (s.status === 'done') {
-      v = verdict('pass', `${s.iterations} DIPs — the construction predicts ${cm.id === 'sarlock' ? '2ⁿ − 1' : '2ⁿ'} = ${expected}. The solver’s key ${bits(s.key!)} is ${isCorrect(cm, n, ks)(s.key!) ? 'correct' : 'WRONG'}.`);
-    } else v = verdict('fail', `The attack ended as “${s.status}”.`);
+      v = statusVerdict('done', 'pass', `${s.iterations} DIPs — the construction predicts ${cm.id === 'sarlock' ? '2ⁿ − 1' : '2ⁿ'} = ${expected}. The solver’s key ${bits(s.key!)} is ${isCorrect(cm, n, ks)(s.key!) ? 'correct' : 'WRONG'}.`);
+    } else v = statusVerdict(s.status, 'fail', 'no key is reported.');
     v.setAttribute('data-verdict', s.status === 'done' ? (s.iterations === expected ? 'as-predicted' : 'off-prediction') : s.status);
     out.replaceChildren(
       v,
@@ -144,13 +145,13 @@ export function renderPointPanel(root: HTMLElement): void {
           h('tbody', {}, ...rows.map((r) => h('tr', { 'data-n': String(r.n) },
             h('th', { scope: 'row', class: 'num' }, String(r.n)),
             h('td', { class: 'num' }, String(r.keyBits)),
-            h('td', { class: 'num', 'data-field': 'dips' }, String(r.dips)),
+            h('td', { class: 'num', 'data-field': 'dips', 'data-status': r.status }, r.status === 'done' ? String(r.dips) : `${r.dips} (${STATUS_LABEL[r.status]})`),
             h('td', { class: 'num', 'data-field': 'expected' }, String(r.expected)),
             h('td', { class: 'bar-cell' }, h('span', { class: 'bar', style: `width:${(100 * r.dips) / max}%`, 'aria-hidden': 'true' }), h('span', { class: 'sr-only' }, `${r.dips} DIPs`)),
           ))),
         ),
       ),
-      h('p', { class: 'help' }, 'Each step of n doubles the DIPs. One more comparator input costs the designer a few gates and the attacker twice the queries.'),
+      h('p', { class: 'help' }, 'Each step of n doubles the DIPs. One more comparator input costs the designer a few gates and the attacker twice the queries. The doubling is the construction’s; the counts themselves are c17’s.'),
     );
   }
 
@@ -187,6 +188,7 @@ export function renderPointPanel(root: HTMLElement): void {
     ),
     out,
     sweepOut,
+    scopeLine('pf-scope'),
     removal,
     note('caveat', 'The price is corruption: a wrong key is wrong on only one pattern in 2ⁿ, so a pirate with a wrong key still has a chip that is almost right. And the block is a separate, recognisable piece of logic — which is what the removal attack uses.'),
     threatModel({
