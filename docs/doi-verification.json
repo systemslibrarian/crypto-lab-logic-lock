@@ -1,0 +1,106 @@
+{
+  "checkedUtc": "2027-01-01",
+  "scope": "Bibliographic checks for every entry in src/reading.json: each DOI resolves in OpenAlex and Crossref with the cited title, authors in order, venue, year and pages; the one no-DOI entry is checked in OpenAlex. All five are in the owner's Master Catalog and were read from the Drive copies. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.1109/DATE.2008.4484823",
+      "title": "EPIC: Ending Piracy of Integrated Circuits",
+      "authors": [
+        "Jarrod A. Roy",
+        "Farinaz Koushanfar",
+        "Igor L. Markov"
+      ],
+      "year": 2008,
+      "openalexId": "W2012725064",
+      "venue": "2008 Design, Automation and Test in Europe",
+      "pages": "1069-1074",
+      "catalogId": "CL19018",
+      "catalogNote": "In the owner's Master Catalog; the Drive copy was read for this lab.",
+      "checkNote": "OpenAlex resolves this IEEE DOI to work W2012725064, whose primary DOI is the ACM proceedings copy 10.1145/1403375.1403631; Crossref confirms the IEEE DOI itself (title, the three authors in this order, pages 1069-1074, March 2008). The lab cites the IEEE DOI, as the Master Catalog does.",
+      "citation": "Jarrod A. Roy, Farinaz Koushanfar and Igor L. Markov, “EPIC: Ending Piracy of Integrated Circuits,” 2008 Design, Automation and Test in Europe (DATE), pp. 1069–1074.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/DATE.2008.4484823",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/DATE.2008.4484823",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.1109/HST.2015.7140252",
+      "title": "Evaluating the security of logic encryption algorithms",
+      "authors": [
+        "Pramod Subramanyan",
+        "Sayak Ray",
+        "Sharad Malik"
+      ],
+      "year": 2015,
+      "openalexId": "W1524250393",
+      "venue": "2015 IEEE International Symposium on Hardware Oriented Security and Trust (HOST)",
+      "pages": "137-143",
+      "catalogId": "CL19016",
+      "catalogNote": "In the owner's Master Catalog; the Drive copy was read for this lab.",
+      "checkNote": "OpenAlex and Crossref agree.",
+      "citation": "Pramod Subramanyan, Sayak Ray and Sharad Malik, “Evaluating the Security of Logic Encryption Algorithms,” 2015 IEEE International Symposium on Hardware Oriented Security and Trust (HOST), pp. 137–143.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/HST.2015.7140252",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/HST.2015.7140252",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.1007/978-3-662-53140-2_7",
+      "title": "Mitigating SAT Attack on Logic Locking",
+      "authors": [
+        "Yang Xie",
+        "Ankur Srivastava"
+      ],
+      "year": 2016,
+      "openalexId": "W2499445168",
+      "venue": "Cryptographic Hardware and Embedded Systems – CHES 2016 (LNCS)",
+      "pages": "127-146",
+      "catalogId": "EP2016-0590",
+      "catalogNote": "In the owner's Master Catalog; the Drive copy was read for this lab.",
+      "checkNote": "OpenAlex and Crossref agree. This is the Anti-SAT paper; the brief listed Paper ID EP2016-0590 as the SARLock source, which it is not (see docs/decisions.md).",
+      "citation": "Yang Xie and Ankur Srivastava, “Mitigating SAT Attack on Logic Locking,” Cryptographic Hardware and Embedded Systems – CHES 2016, LNCS 9813, pp. 127–146.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-53140-2_7",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-662-53140-2_7",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.1109/TETC.2017.2740364",
+      "title": "Removal Attacks on Logic Locking and Camouflaging Techniques",
+      "authors": [
+        "Muhammad Yasin",
+        "Bodhisatwa Mazumdar",
+        "Ozgur Sinanoglu",
+        "Jeyavijayan Rajendran"
+      ],
+      "year": 2020,
+      "openalexId": "W2747980214",
+      "venue": "IEEE Transactions on Emerging Topics in Computing 8(2)",
+      "pages": "517-532",
+      "catalogId": "EP2017-0348",
+      "catalogNote": "In the owner's Master Catalog; the Drive copy was read for this lab.",
+      "checkNote": "Crossref records the issue as volume 8, issue 2, April 2020; OpenAlex records the 2017 early-access year. The citation gives both.",
+      "citation": "Muhammad Yasin, Bodhisatwa Mazumdar, Ozgur Sinanoglu and Jeyavijayan Rajendran, “Removal Attacks on Logic Locking and Camouflaging Techniques,” IEEE Transactions on Emerging Topics in Computing 8(2), 2020 (early access 2017), pp. 517–532.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TETC.2017.2740364",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/TETC.2017.2740364",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": null,
+      "officialSource": "https://eprint.iacr.org/2019/796",
+      "title": "The End of Logic Locking? A Critical View on the Security of Logic Locking",
+      "authors": [
+        "Susanne Engels",
+        "Max Hoffmann",
+        "Christof Paar"
+      ],
+      "year": 2019,
+      "openalexId": "W2970802294",
+      "venue": "IACR Cryptology ePrint Archive, Paper 2019/796",
+      "pages": null,
+      "catalogId": "EP2019-0796",
+      "catalogNote": "In the owner's Master Catalog (an anonymous-submission copy); the authors are those OpenAlex records for the ePrint entry.",
+      "checkNote": "No DOI: OpenAlex lists the ePrint record with none. eprint.iacr.org itself was not contacted; the URL is the archive's standard form for paper 2019/796. The later Journal of Cryptographic Engineering article (doi:10.1007/s13389-022-00294-x) was not read and is not cited.",
+      "citation": "Susanne Engels, Max Hoffmann and Christof Paar, “The End of Logic Locking? A Critical View on the Security of Logic Locking,” IACR Cryptology ePrint Archive, Paper 2019/796, 2019.",
+      "metadataSource": "https://api.openalex.org/works/W2970802294",
+      "checkedUtc": "2027-01-01"
+    }
+  ]
+}

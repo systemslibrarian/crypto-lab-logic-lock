@@ -1,0 +1,45 @@
+[
+  {
+    "label": "Logic locking, first",
+    "citation": "Jarrod A. Roy, Farinaz Koushanfar and Igor L. Markov, “EPIC: Ending Piracy of Integrated Circuits,” 2008 Design, Automation and Test in Europe (DATE), pp. 1069–1074.",
+    "doi": "10.1109/DATE.2008.4484823",
+    "catalogId": "CL19018",
+    "checkedUtc": "2027-01-01",
+    "note": "What locking is: Proposes locking as one part of a scheme to end piracy of integrated circuits: every chip must be activated with a key that only the holder of the design rights can produce, so a foundry cannot sell extra working chips. c17 and its key gates: Section 4, combinational locking: XOR or XNOR key gates on chosen wires, the gate type picked from the key bit so that the right key leaves the circuit as it was; an XNOR may be replaced by an XOR and an inverter."
+  },
+  {
+    "label": "The SAT attack",
+    "citation": "Pramod Subramanyan, Sayak Ray and Sharad Malik, “Evaluating the Security of Logic Encryption Algorithms,” 2015 IEEE International Symposium on Hardware Oriented Security and Trust (HOST), pp. 137–143.",
+    "doi": "10.1109/HST.2015.7140252",
+    "catalogId": "CL19016",
+    "checkedUtc": "2027-01-01",
+    "note": "The SAT attack: Algorithm 1: two copies of the locked circuit with keys K1 and K2 and a shared input, a solver asked for an input on which they differ, and the activated chip’s answer on that input added as a constraint on both keys, until no such input is left. The recovered key: The theorem after Algorithm 1: when the loop ends, the key is in the equivalence class of correct keys. It computes the right function; nothing says it is the inserted key. Challenge: The loop the Challenge asks you to write, with a list of every key in place of the SAT solver: query an input on which two remaining keys disagree, keep the keys that match, stop when they all behave the same."
+  },
+  {
+    "label": "Anti-SAT",
+    "citation": "Yang Xie and Ankur Srivastava, “Mitigating SAT Attack on Logic Locking,” Cryptographic Hardware and Embedded Systems – CHES 2016, LNCS 9813, pp. 127–146.",
+    "doi": "10.1007/978-3-662-53140-2_7",
+    "catalogId": "EP2016-0590",
+    "checkedUtc": "2027-01-01",
+    "note": "Point functions: Section 4: the Anti-SAT block, g of X XOR Kl1 AND the complement of g of X XOR Kl2, and Theorem 1, a lower bound on SAT-attack iterations of 2 to the n when g is an n-input AND. Exhibit 05 reaches it exactly."
+  },
+  {
+    "label": "SARLock, and removing the blocks",
+    "citation": "Muhammad Yasin, Bodhisatwa Mazumdar, Ozgur Sinanoglu and Jeyavijayan Rajendran, “Removal Attacks on Logic Locking and Camouflaging Techniques,” IEEE Transactions on Emerging Topics in Computing 8(2), 2020 (early access 2017), pp. 517–532.",
+    "doi": "10.1109/TETC.2017.2740364",
+    "catalogId": "EP2017-0348",
+    "checkedUtc": "2027-01-01",
+    "note": "Point functions: Section 2.5 describes SARLock’s comparator and mask; section 3.3 finds a block’s output gate by the skews of its inputs; section 5.1 explains why SARLock falls to removal: the original circuit is left intact beside the block. Honest limits: SAT-resistant locks leave structural traces: the signal probability skew attack finds and removes the Anti-SAT block from the netlist alone, with no working chip. Challenge: The SARLock construction of the second exercise, and the paper’s point that it can be beaten from the netlist rather than the chip."
+  },
+  {
+    "label": "The attacker model",
+    "citation": "Susanne Engels, Max Hoffmann and Christof Paar, “The End of Logic Locking? A Critical View on the Security of Logic Locking,” IACR Cryptology ePrint Archive, Paper 2019/796, 2019.",
+    "doi": null,
+    "catalogId": "EP2019-0796",
+    "checkedUtc": "2027-01-01",
+    "officialSource": "https://eprint.iacr.org/2019/796",
+    "linkLabel": "IACR ePrint 2019/796",
+    "noDoiReason": "An ePrint preprint: no DOI is registered for it (OpenAlex lists the record with none). A later journal article by the same authors has its own DOI and was not read for this lab.",
+    "note": "Honest limits: Argues that the netlist-plus-queries attacker model is too weak for a malicious foundry, which can probe the key register of an activated chip or edit its masks, and that locking will most likely never be secure against such a foundry."
+  }
+]
