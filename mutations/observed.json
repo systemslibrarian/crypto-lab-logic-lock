@@ -1,0 +1,218 @@
+{
+  "ranAt": "2027-01-01T13:51:28.831Z",
+  "baselineBundle": "4b3b6f06f5de5f3b9a600d329cd5ec7f",
+  "restoredBundleMatches": true,
+  "killed": 19,
+  "total": 19,
+  "records": [
+    {
+      "id": "M01",
+      "what": "the miter compares the first output only (brief E1)",
+      "file": "src/attack/satattack.ts",
+      "owner": "npx vitest run -t \"SAT attack on twelve curated placements of six key gates\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/attack/attack.test.ts > the SAT attack (Subramanyan, Ray and Malik, Algorithm 1) > SAT attack on twelve curated placements of six key gates: a functionally correct key, DIPs ≤ 32"
+    },
+    {
+      "id": "M02",
+      "what": "the chip’s answer constrains K1 only (brief E2)",
+      "file": "src/attack/satattack.ts",
+      "owner": "npx vitest run -t \"SAT attack on twelve curated placements of six key gates\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/attack/attack.test.ts > the SAT attack (Subramanyan, Ray and Malik, Algorithm 1) > SAT attack on twelve curated placements of six key gates: a functionally correct key, DIPs ≤ 32"
+    },
+    {
+      "id": "M03",
+      "what": "an XNOR gate evaluates as an XOR (brief E3)",
+      "file": "src/circuit/netlist.ts",
+      "owner": "npx vitest run -t \"XOR key gate passes at 0, XNOR at 1\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/circuit/circuit.test.ts > c17 and its netlist > XOR key gate passes at 0, XNOR at 1: every placement of 1–8 key gates with the inserted key equals c17"
+    },
+    {
+      "id": "M04",
+      "what": "the Tseitin encoding of NAND loses its long clause (brief E4)",
+      "file": "src/sat/cnf.ts",
+      "owner": "npx vitest run -t \"each gate encoding has exactly the gate truth table\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/sat/sat.test.ts > Tseitin encoding and the CDCL solver > each gate encoding has exactly the gate truth table"
+    },
+    {
+      "id": "M05",
+      "what": "“recovered” means bitwise equal to the inserted key (brief E5)",
+      "file": "src/attack/recover.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: two cancelling XNOR key gates pass every check\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:157:3 › displayed claims › the negative claim: two cancelling XNOR key gates pass every check, and the recovered key is not the inserted one (5.7s)"
+    },
+    {
+      "id": "M06",
+      "what": "the DIP is used without re-evaluating it on the circuit (brief E6)",
+      "file": "src/attack/satattack.ts",
+      "owner": "npx vitest run -t \"a solver whose input does not distinguish the keys on the circuit is refused\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/attack/attack.test.ts > the SAT attack (Subramanyan, Ray and Malik, Algorithm 1) > fail-closed: a solver whose input does not distinguish the keys on the circuit is refused (invariant 3)"
+    },
+    {
+      "id": "M07",
+      "what": "a stem key gate on an output net does not drive the output pin",
+      "file": "src/circuit/lock.ts",
+      "owner": "npx vitest run -t \"stem and branch: a stem key gate reaches every reader\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/circuit/circuit.test.ts > c17 and its netlist > stem and branch: a stem key gate reaches every reader, a branch key gate only its own"
+    },
+    {
+      "id": "M08",
+      "what": "the key-space count never rules out key 0 (shown on the page)",
+      "file": "src/attack/satattack.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the SAT attack: every DIP re-derived\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:92:3 › displayed claims › the SAT attack: every DIP re-derived — its two keys disagree on it, the chip answers as c17, and the keys left match the test’s own count (941ms)"
+    },
+    {
+      "id": "M09",
+      "what": "SARLock’s mask ignores the correct key",
+      "file": "src/attack/countermeasure.ts",
+      "owner": "npx vitest run -t \"SARLock: each wrong key corrupts exactly its own comparator pattern\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/attack/countermeasure.test.ts > point-function countermeasures > SARLock: each wrong key corrupts exactly its own comparator pattern; the correct key corrupts nothing"
+    },
+    {
+      "id": "M10",
+      "what": "Anti-SAT’s second block is g, not its complement",
+      "file": "src/attack/countermeasure.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"point functions: SARLock and Anti-SAT need 2\\\\^n − 1 and 2\\\\^n DIPs\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:188:3 › displayed claims › point functions: SARLock and Anti-SAT need 2^n − 1 and 2^n DIPs, re-derived from the published DIPs and netlist (1.5s)"
+    },
+    {
+      "id": "M11",
+      "what": "the skew attack picks the smallest skew difference",
+      "file": "src/attack/countermeasure.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"removal: the netlist with the block stripped is c17 on 32 of 32 rows\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:225:3 › displayed claims › removal: the netlist with the block stripped is c17 on 32 of 32 rows, evaluated by the test; SARLock’s mask spells the key (5.9s)"
+    },
+    {
+      "id": "M13",
+      "what": "negative-claim statement removed from the fixture (§4.1d bite, assertion 3)",
+      "file": "src/ui/recoverPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: two cancelling XNOR key gates pass every check\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:157:3 › displayed claims › the negative claim: two cancelling XNOR key gates pass every check, and the recovered key is not the inserted one (5.6s)"
+    },
+    {
+      "id": "M14",
+      "what": "a check inside the fixture broken: answers compared wrongly (§4.1d bite, assertion 2)",
+      "file": "src/ui/recoverPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: two cancelling XNOR key gates pass every check\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:157:3 › displayed claims › the negative claim: two cancelling XNOR key gates pass every check, and the recovered key is not the inserted one (635ms)"
+    },
+    {
+      "id": "M15",
+      "what": "the designer picks XOR for a 1 and XNOR for a 0",
+      "file": "src/circuit/lock.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"c17 and its key gates: the inserted key computes c17 on all 32 rows\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:60:3 › displayed claims › c17 and its key gates: the inserted key computes c17 on all 32 rows, and the trial key’s wrong rows match the test’s own evaluation (5.7s)"
+    },
+    {
+      "id": "M16",
+      "what": "an UNSAT final formula is reported as a finished attack",
+      "file": "src/attack/satattack.ts",
+      "owner": "npx vitest run -t \"a tampered oracle that is not a fixed function\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/attack/attack.test.ts > the SAT attack (Subramanyan, Ray and Malik, Algorithm 1) > fail-closed: a tampered oracle that is not a fixed function — the solver reports UNSAT and no key"
+    },
+    {
+      "id": "M17",
+      "what": "the iteration budget is ignored",
+      "file": "src/attack/satattack.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"fail-closed: a tampered chip gives UNSAT and no key\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:122:3 › displayed claims › fail-closed: a tampered chip gives UNSAT and no key; a small budget gives “not finished” and no key (6.0s)"
+    },
+    {
+      "id": "M18",
+      "what": "the solver misses conflicts during unit propagation",
+      "file": "src/sat/solver.ts",
+      "owner": "npx vitest run -t \"CDCL agrees with brute force on 400 random 3-CNFs\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/sat/sat.test.ts > Tseitin encoding and the CDCL solver > CDCL agrees with brute force on 400 random 3-CNFs, and every model satisfies every clause"
+    },
+    {
+      "id": "M19",
+      "what": "the trial key’s differing-row count is off by one (display)",
+      "file": "src/ui/lockPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"c17 and its key gates: the inserted key computes c17 on all 32 rows\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:60:3 › displayed claims › c17 and its key gates: the inserted key computes c17 on all 32 rows, and the trial key’s wrong rows match the test’s own evaluation (5.8s)"
+    },
+    {
+      "id": "M12",
+      "what": "gate bite: muted text token darkened below 4.5:1",
+      "file": "src/style.css",
+      "owner": "npx playwright test --project=a11y --retries=0 -g \"dark theme$\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:26:3 › no WCAG A/AA violations in dark theme (1.9s)"
+    }
+  ]
+}

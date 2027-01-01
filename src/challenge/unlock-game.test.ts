@@ -66,6 +66,10 @@ describe('The logic-lock Challenge', () => {
     for (const x of [0, 7, 31]) expect((await game.oracles.query(x)) as number[]).toEqual(evaluateWire(net as never, x, secret.key).split('').map(Number));
     expect(await game.oracles.netlist(undefined)).toEqual(net);
     const xl = secretOf('xor-lock', seededBytes(9)(GAME_BYTES));
+    // Every input of an xor-lock game: the chip's answer is the netlist run with the inserted key.
+    const xg = createUnlockGame('xor-lock', fixed(9));
+    const xnet = (await xg.oracles.netlist([])) as never;
+    for (let x = 0; x < 32; x++) expect((await xg.oracles.query(x)) as number[], `x=${x}`).toEqual(evaluateWire(xnet, x, xl.key).split('').map(Number));
     expect(xl.locked.keys).toEqual(['k0', 'k1', 'k2', 'k3', 'k4', 'k5']);
     expect(xl.locked.gates).toHaveLength(12);
   });

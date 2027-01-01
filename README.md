@@ -105,7 +105,13 @@ The research papers and specifications behind this lab: where each construction 
 
 ## Build & Verify
 
-COUNTS_PLACEHOLDER
+- **Unit tests (Vitest): 43 tests in 9 files** — c17's truth table against the brief's string and SHA-256 (acceptance check A); every gate function; 434 placements of 1–8 key gates unlocked by their inserted key, with a wrong key's rows checked against an independent c17 model; stem and branch semantics; every placement and netlist refusal; each gate's Tseitin clauses against its truth table; the CDCL solver against brute force on 400 random 3-CNFs; the SAT attack on twelve curated placements of six key gates (acceptance check C, judged by the independent model, DIPs ≤ 32); every DIP and every key-space count re-derived; the negative-claim fixture; every fail-closed path (no key gates, an unobservable key gate, a tampered oracle, a budget, a lying solver) and invariant 1; SARLock's 2ⁿ − 1 and Anti-SAT's 2ⁿ DIPs for n = 2…5 (acceptance check D: 15 for n = 4); output corruption; the skew removal against Yasin et al.'s eq. 10; the Challenge game, its exact predictions, its fail-closed paths and its shared fixtures; the reading list; the RNG.
+- **Native Python kit: 16 tests** — the netlists rebuilt from the page's bytes and six of the page's games replayed, the c17 wiring check, the hidden key bits, the worked program and control (including 9 of 16 over all SARLock keys), an oracle that offers `netlist` and `query` and nothing else in a separate process, caught misuse, answers sent as on the page, async programs, the 4-second limit and the `run_game.py` command. Passes on Python 3.13 and 3.14.
+- **Claims suite (Playwright): 22 tests** — seven displayed-claim tests that parse each exhibit's published netlist with a parser written in the test and compare against the brief's c17 string (the locked truth tables, every DIP and key-space count, the tampered chip and the budget, retirement and the no-op guard, the negative-claim fixture, the point-function DIP counts and corruption, the removal), the reading section, and the Challenge's identity, exact runs, fail-closed paths, lifecycle, sharing and accessibility states.
+- **Accessibility gate (axe-core, WCAG 2.1 A/AA): 4 tests** — every exhibit state above, dark and light, at 1280px and 380px, with the contrast, non-text and reflow oracles in `e2e/`.
+- **Maintenance controls: 12 tests** (`tests/maintenance-controls.node.mjs`, run by every build).
+- **Mutations:** `scripts/mutate.mjs` 19 of 19 killed, including the six in brief acceptance check E (`mutations/observed.json`); `mutations/check-student-challenge.mjs` 11 of 11 killed (`docs/evidence/student-challenge-mutations.json`).
+- **Size budget:** initial JS and CSS, and each deferred Challenge chunk, under `scripts/size-budget.mjs` limits.
 
 ## Challenge and Python kit
 

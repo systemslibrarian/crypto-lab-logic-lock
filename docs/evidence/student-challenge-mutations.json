@@ -1,0 +1,255 @@
+{
+  "recordedAt": "2027-01-01T13:55:37.524Z",
+  "baselinePassed": 8,
+  "baselineBuildPassed": true,
+  "baselineBundle": {
+    "file": "challenge-kit-CeVtiNFx.js index-CiPWhVsI.js runtime-ClcgWOhr.js student-challenge-Cj3AznkY.js",
+    "sha256": "ced0e56f530324302ebc41e1151a78ba01e712ba328b50eb6e4d56f9c8fe8155"
+  },
+  "validationCommand": "npm run build",
+  "sources": {
+    "src/challenge/unlock-game.ts": "969f0cbdf7b46e7d0bd2344d1f0a989f972516536f0074b957e245c2c4a704a0"
+  },
+  "testsSha256": {
+    "src/challenge/unlock-game.test.ts": "d961f448e754cd08117199a93ddce42d5ce7a4d70aa4d32fe263f74c52b5819e",
+    "src/challenge/fixtures.test.ts": "81350358b6859e18051d558951f28c3277d725b5812bae6793e8b9cdf01f4dba"
+  },
+  "runnerSha256": "c3841085fe2f5bc363e5f33c78f06bca4015e27a5c61bc4d2b73e1a0dbde2905",
+  "sharedRunner": {
+    "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+    "integrity": "sha512-5S1yDr3Xif6/Ps52uUXmHxkPPZN7HIDRRDOT/iXcAAL0mqEoVEHqjWgyUPlIXJ76ZjORxd5aqcA3pzFp/V/Ozg=="
+  },
+  "mutations": [
+    {
+      "name": "inverted scorer",
+      "owner": "The logic-lock Challenge the worked program wins exactly as predicted: xor-lock 1, sarlock 1",
+      "failureMessages": [
+        "AssertionError: xor-lock 1: expected false to be true // Object.is equality\n    at /tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.test.ts:14:162\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "The logic-lock Challenge the control — the DIP loop alone — wins xor-lock always and sarlock exactly when ks ≤ 8: 9 of 16",
+        "The logic-lock Challenge the scorer: the inserted key wins, an equivalent key wins, a key wrong on one row loses"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CeVtiNFx.js index-YmWvKsw6.js runtime-ClcgWOhr.js student-challenge-pybXdFwO.js",
+        "sha256": "502fce37a7765c6046e0ac9a799f2bc89d783de4d9a749a4a9a77597b2ef83e5"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/unlock-game.ts": "cc7ae6a180a16dc8a54633dbea2fba4715b28e2d4b7d58d90e1d45a62e0748ec"
+      },
+      "killed": true
+    },
+    {
+      "name": "scorer compares the second output only",
+      "owner": "The logic-lock Challenge the scorer: the inserted key wins, an equivalent key wins, a key wrong on one row loses",
+      "failureMessages": [
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.test.ts:113:50\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "The logic-lock Challenge the control — the DIP loop alone — wins xor-lock always and sarlock exactly when ks ≤ 8: 9 of 16"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CeVtiNFx.js index-BL9jKvFQ.js runtime-ClcgWOhr.js student-challenge-B1uaKmQp.js",
+        "sha256": "3d9983a1e796c7478fc5c41f11597afe44532321a33c1d41ce382672d122e39d"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/unlock-game.ts": "acda29cd0acc882ef15e206dae641d3ca4f2764a3fe80bce865ef48a99bb6c35"
+      },
+      "killed": true
+    },
+    {
+      "name": "query budget not enforced",
+      "owner": "The logic-lock Challenge fails closed: a bad input, the budget, netlist arguments, a malformed answer, a closed game, sticky failure",
+      "failureMessages": [
+        "Error: promise resolved \"[ 1, 1 ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-logic-lock/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-logic-lock/node_modules/chai/index.js:1696:22)\n    at /tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.test.ts:85:37\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CeVtiNFx.js index-DtQSdqdq.js runtime-ClcgWOhr.js student-challenge-DIDElOv4.js",
+        "sha256": "c5aba34f60ddd83498f873584983cf646fbebe1aa42c016518900f25f98ae19a"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/unlock-game.ts": "9c88df38b901142fa1e5a83fe3f5b7681cf37fbbe9cc007f4466e0b89dbb1144"
+      },
+      "killed": true
+    },
+    {
+      "name": "input 32 accepted",
+      "owner": "The logic-lock Challenge fails closed: a bad input, the budget, netlist arguments, a malformed answer, a closed game, sticky failure",
+      "failureMessages": [
+        "Error: promise resolved \"[ 1, 1 ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-logic-lock/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-logic-lock/node_modules/chai/index.js:1696:22)\n    at /tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.test.ts:80:50\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CeVtiNFx.js index-BSw-lcvr.js runtime-ClcgWOhr.js student-challenge-Ce8sFxSD.js",
+        "sha256": "c15a6be2f045b5f1d3503db88d259f7384b13c24ba9aac48d2337d2c44c3f719"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/unlock-game.ts": "b992c1364f60808824de2cc67f677e82c06a7b98cefc27a246aaa136840be370"
+      },
+      "killed": true
+    },
+    {
+      "name": "key length not checked",
+      "owner": "The logic-lock Challenge fails closed: a bad input, the budget, netlist arguments, a malformed answer, a closed game, sticky failure",
+      "failureMessages": [
+        "Error: expected [Function] to throw error including 'Return {\"key\": [...]}: a list of 4 bi…' but got 'Expected 4 key bits, got 3.'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-logic-lock/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-logic-lock/node_modules/chai/index.js:1696:22)\n    at /tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.test.ts:90:55\n    at process"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CeVtiNFx.js index-DjQn3d1c.js runtime-ClcgWOhr.js student-challenge-Cq5PTRVH.js",
+        "sha256": "b135160b1a500ddd547ceec9d17abf90ea411afcbec347d8bec050ec57d22882"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/unlock-game.ts": "3fce4302410f923c015317add1a1295291f25515ce290a5a1e4d0c085bd5d29f"
+      },
+      "killed": true
+    },
+    {
+      "name": "non-bit key accepted",
+      "owner": "The logic-lock Challenge fails closed: a bad input, the budget, netlist arguments, a malformed answer, a closed game, sticky failure",
+      "failureMessages": [
+        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-logic-lock/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-logic-lock/node_modules/chai/index.js:1696:22)\n    at /tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.test.ts:90:55\n    at process.processTicksAndRejections (node:internal/process/task_queues:1"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CeVtiNFx.js index-mf4Eexfu.js runtime-ClcgWOhr.js student-challenge-Cw812WXw.js",
+        "sha256": "800c672b34ceb85c29ccd99ee6c98e25586e048ef4e333c7e8868aecd97e3ee8"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/unlock-game.ts": "45e07d96976290516982b464a50743fee2929db59b0e0f34e387ab4dab5ea90d"
+      },
+      "killed": true
+    },
+    {
+      "name": "forgotten sticky failure",
+      "owner": "The logic-lock Challenge fails closed: a bad input, the budget, netlist arguments, a malformed answer, a closed game, sticky failure",
+      "failureMessages": [
+        "Error: promise resolved \"[ 1, 1 ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-logic-lock/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-logic-lock/node_modules/chai/index.js:1696:22)\n    at /tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.test.ts:81:39\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CeVtiNFx.js index-4A2ckxpb.js runtime-ClcgWOhr.js student-challenge-Bz0gHAV0.js",
+        "sha256": "46adaf394d32bdfe97afd3e540426c2760099f3e949577ba50d9369e9c120129"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/unlock-game.ts": "ef27dba8a32f37cf7c3373d58f15e6232cad85eea506d911db48d2211b86c081"
+      },
+      "killed": true
+    },
+    {
+      "name": "key bit shown by the inversion",
+      "owner": "The logic-lock Challenge the netlist hides the key: flipping a key bit and the matching inversion gives the same netlist",
+      "failureMessages": [
+        "AssertionError: expected '[{\"out\":\"n0\",\"type\":\"NOR\",\"ins\":[\"!x0…' to be '[{\"out\":\"n0\",\"type\":\"NOR\",\"ins\":[\"!x0…' // Object.is equality\n    at /tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.test.ts:49:48\n    at file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: games the page played, the netlist built from their bytes, each program’s queries, key and outcome",
+        "The logic-lock Challenge the worked program wins exactly as predicted: xor-lock 1, sarlock 1",
+        "The logic-lock Challenge the control — the DIP loop alone — wins xor-lock always and sarlock exactly when ks ≤ 8: 9 of 16"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CeVtiNFx.js index-BcmCg_XA.js runtime-ClcgWOhr.js student-challenge-CQmhnK6i.js",
+        "sha256": "ec3018323ec6ef756cf76f276b092d0a5380a1e6007149115190e5e36f249c06"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/unlock-game.ts": "67deb3ce3acb4d5aa06e27b241a19b669ced1043c5b3693c3b7129f108be03d4"
+      },
+      "killed": true
+    },
+    {
+      "name": "SARLock mask ignores the key",
+      "owner": "The logic-lock Challenge the worked program wins exactly as predicted: xor-lock 1, sarlock 1",
+      "failureMessages": [
+        "AssertionError: sarlock 3: expected false to be true // Object.is equality\n    at /tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.test.ts:14:162\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: games the page played, the netlist built from their bytes, each program’s queries, key and outcome",
+        "The logic-lock Challenge the control — the DIP loop alone — wins xor-lock always and sarlock exactly when ks ≤ 8: 9 of 16"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CeVtiNFx.js index-DPDS6w1X.js runtime-ClcgWOhr.js student-challenge-DszQ2_TW.js",
+        "sha256": "0b025326277734ec11191638192cd709cb95344afcfa81f4c2b744d64ab544ee"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/unlock-game.ts": "69f207f719eaac664a1d1da00e5bfaf369a10b108922f55b87d4dff73addc50d"
+      },
+      "killed": true
+    },
+    {
+      "name": "chip answers with a wrong key",
+      "owner": "The logic-lock Challenge the view: the locked netlist with its budget, and query returns the chip’s output",
+      "failureMessages": [
+        "AssertionError: x=0: expected [ +0, 1 ] to deeply equal [ 1, 1 ]\n    at /tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.test.ts:72:92\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "The logic-lock Challenge the worked program wins exactly as predicted: xor-lock 1, sarlock 1",
+        "The logic-lock Challenge the control — the DIP loop alone — wins xor-lock always and sarlock exactly when ks ≤ 8: 9 of 16"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CeVtiNFx.js index-B4Llzuov.js runtime-ClcgWOhr.js student-challenge-CvSJPWvC.js",
+        "sha256": "08a3f6a59bb4f46d7efff7dbc8c29bf6221e15b303da4e97ed69e440f8334625"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/unlock-game.ts": "559ad621c607232611814d55ab5c25395a8683d72d4a7b0a40d3bf6f528b095c"
+      },
+      "killed": true
+    },
+    {
+      "name": "secrets not from crypto randomness",
+      "owner": "The logic-lock Challenge draws exactly 16 random bytes per game and refuses a bad random source",
+      "failureMessages": [
+        "AssertionError: expected 17 to be 16 // Object.is equality\n    at Object.randomBytes (/tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.test.ts:100:77)\n    at createUnlockGame (/tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.ts:156:26)\n    at /tmp/logic-lock-challenge-mutations-Nh3RR7/src/challenge/unlock-game.test.ts:100:5\n    at file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-logic-lock/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/clau"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CeVtiNFx.js index-D_hQchaC.js runtime-ClcgWOhr.js student-challenge-CZYzx4_4.js",
+        "sha256": "d464778649f6ed6165fad61d72679c13e8589fc0860f7af8c96f1dd34260e34f"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/unlock-game.ts": "895a28719798fc41d7ffd37b6217fdcd98ecd8c4614be2cd272018d778c97a84"
+      },
+      "killed": true
+    }
+  ],
+  "restoredPassed": 8,
+  "restoredBundle": {
+    "file": "challenge-kit-CeVtiNFx.js index-CiPWhVsI.js runtime-ClcgWOhr.js student-challenge-Cj3AznkY.js",
+    "sha256": "ced0e56f530324302ebc41e1151a78ba01e712ba328b50eb6e4d56f9c8fe8155"
+  },
+  "restored": true,
+  "allKilled": true
+}

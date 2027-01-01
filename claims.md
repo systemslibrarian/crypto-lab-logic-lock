@@ -27,4 +27,4 @@ Fixture: exhibit 04, “Load two key gates that cancel”. Two XNOR key gates in
 
 ## Mutations
 
-MUTATION_COUNTS
+`scripts/mutate.mjs`: 19 of 19 killed (`mutations/observed.json`), among them the brief's six (miter on one output, the chip's answer constraining K1 only, XNOR as XOR, a NAND clause missing, “recovered” as bitwise equality, the DIP used unchecked) and both §4.1d bites. `mutations/check-student-challenge.mjs`: 11 of 11 killed (`docs/evidence/student-challenge-mutations.json`).
