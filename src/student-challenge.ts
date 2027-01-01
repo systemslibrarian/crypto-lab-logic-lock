@@ -74,37 +74,15 @@ def recover(oracle) -> dict:
     return {"key": [0] * len(net["keys"])}
 `;
 
-const JS_EVALUATE = `const FN = { AND: (a) => +a.every(Boolean), OR: (a) => +a.some(Boolean), NAND: (a) => +!a.every(Boolean), NOR: (a) => +!a.some(Boolean), XOR: (a) => (a[0] ^ a[1]), XNOR: (a) => 1 ^ a[0] ^ a[1] };
-function evaluate(net, x, key) {
-  const v = {};
-  net.inputs.forEach((n, i) => { v[n] = (x >> i) & 1; });
-  net.keys.forEach((n, i) => { v[n] = key[i]; });
-  for (const g of net.gates) v[g.out] = FN[g.type](g.in.map((f) => (f[0] === '!' ? 1 - v[f.slice(1)] : v[f])));
-  return net.outputs.map((o) => v[o]).join('');
-}`;
-const JS_LOOP = `  const net = await oracle.netlist();
-  const n = net.keys.length;
-  const keys = Array.from({ length: 2 ** n }, (_, i) => Array.from({ length: n }, (_, j) => (i >> j) & 1));
-  const table = keys.map((k) => Array.from({ length: 32 }, (_, x) => evaluate(net, x, k)));
-  let live = keys.map((_, i) => i);
-  for (let q = 0; q < net.budget; q++) {
-    const dip = [...Array(32).keys()].find((x) => new Set(live.map((k) => table[k][x])).size > 1);
-    if (dip === undefined) break;
-    const y = (await oracle.query(dip)).join('');
-    live = live.filter((k) => table[k][dip] === y);
-  }`;
-const JS_WORKED = `${JS_EVALUATE}
-async function recover(oracle) {
-${JS_LOOP}
-  const spread = (k) => live.reduce((s, o) => s + table[k].filter((r, x) => r !== table[o][x]).length, 0);
-  const best = live.reduce((b, k) => (spread(k) < spread(b) ? k : b), live[0]);
-  return { key: keys[best] };
-}`;
-const JS_CONTROL = `${JS_EVALUATE}
-async function recover(oracle) {
-${JS_LOOP}
-  return { key: keys[live[0]] };
-}`;
+// JavaScript versions, kept short: this Challenge is Python-only, so they are never shown.
+const JS_LOOP = `const F={AND:a=>+a.every(Boolean),OR:a=>+a.some(Boolean),NAND:a=>+!a.every(Boolean),NOR:a=>+!a.some(Boolean),XOR:a=>a[0]^a[1],XNOR:a=>1^a[0]^a[1]};
+function ev(n,x,k){const v={};n.inputs.forEach((m,i)=>v[m]=(x>>i)&1);n.keys.forEach((m,i)=>v[m]=k[i]);for(const g of n.gates)v[g.out]=F[g.type](g.in.map(f=>f[0]==='!'?1-v[f.slice(1)]:v[f]));return n.outputs.map(o=>v[o]).join('')}
+async function loop(o){const n=await o.netlist(),L=n.keys.length,K=[...Array(2**L)].map((_,i)=>[...Array(L)].map((_,j)=>(i>>j)&1)),T=K.map(k=>[...Array(32)].map((_,x)=>ev(n,x,k)));let live=K.map((_,i)=>i);
+for(let q=0;q<n.budget;q++){const d=[...Array(32).keys()].find(x=>new Set(live.map(k=>T[k][x])).size>1);if(d===undefined)break;const y=(await o.query(d)).join('');live=live.filter(k=>T[k][d]===y)}return{K,T,live}}`;
+const JS_WORKED = `${JS_LOOP}
+async function recover(o){const{K,T,live}=await loop(o);const s=k=>live.reduce((t,p)=>t+T[k].filter((r,x)=>r!==T[p][x]).length,0);return{key:K[live.reduce((b,k)=>s(k)<s(b)?k:b,live[0])]}}`;
+const JS_CONTROL = `${JS_LOOP}
+async function recover(o){const{K,live}=await loop(o);return{key:K[live[0]]}}`;
 const starter = `async function recover(oracle) {
   const net = await oracle.netlist();
   await oracle.query(0);
@@ -143,13 +121,13 @@ function adaptQuickReference(panel: HTMLElement): void {
 const EXPLAIN: Readonly<Record<ExerciseId, { best: string; why: string; control: string }>> = {
   'xor-lock': {
     best: '100%',
-    why: 'The loop is the SAT attack with every key listed instead of a solver. A distinguishing input is never one already asked, so at most 32 queries leave only keys that behave alike — and any of them unlocks the chip.',
+    why: 'The SAT attack with every key listed instead of a solver. A distinguishing input is never asked twice, so within 32 queries only keys that behave alike remain, and any of them unlocks the chip.',
     control: 'Success 100%: the loop alone already finishes within 32 queries.',
   },
   sarlock: {
     best: '100%',
-    why: 'Each wrong SARLock key is wrong on one comparator pattern, so the loop needs 15 queries and has 8. But the netlist gives the key away: every wrong key differs from the correct one on 2 rows and from each other on 4, so the correct key is the one nearest all the others.',
-    control: 'Success 9 in 16: the loop rules out the wrong keys 0, 1, 2, … in order; after 8 queries the lowest key left is the correct one exactly when that key is 8 or less.',
+    why: 'The loop needs 15 queries and has 8. But the netlist gives the key away: a wrong key differs from the correct one on 2 rows and from another wrong key on 4, so the correct key is nearest all the others.',
+    control: 'Success 9 in 16: the loop rules out keys 0, 1, 2, … in order, so after 8 queries the lowest key left is correct exactly when it is 8 or less.',
   },
 };
 
@@ -168,7 +146,7 @@ function exercise(id: ExerciseId): StudentExercise<UnlockAnswer> {
     },
     card: withReading('challenge', {
       construction: ex.label,
-      game: 'The secret circuit is c17’s wiring with each of the six gates an AND, OR, NAND, NOR, XOR or XNOR, and each gate input possibly inverted, all drawn at random, so you cannot know its function. The netlist is exactly what the foundry would receive.',
+      game: 'The secret circuit is c17’s wiring with random gate functions and input inversions, so you cannot know its function. The netlist is what the foundry would receive.',
       budget: `${ex.budget} calls of oracle.query in each game; oracle.netlist as often as you like.`,
       predict: 'Before you run: how many queries does the distinguishing-input loop need on each exercise, and can you win the SARLock exercise with fewer?',
     }),
@@ -185,7 +163,7 @@ function exercise(id: ExerciseId): StudentExercise<UnlockAnswer> {
         pythonSource: PYTHON_CONTROL,
         title: 'Control: the loop alone',
         prediction: e.control,
-        explanation: 'The control shows what the chip alone can tell you within the budget: on SARLock, not enough.',
+        explanation: 'What the chip alone tells you within the budget: on SARLock, not enough.',
       },
     },
     createGame: () => createUnlockGame(id),
@@ -202,9 +180,9 @@ export function mountUnlockChallenge(panel: HTMLElement): void {
     goal: 'Play the foundry: write a Python program that recovers a working key for a locked chip from its netlist and a limited number of queries to one activated chip.',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
-    intro: 'Logic locking hides a circuit’s function behind a key. You hold the locked netlist and a working chip. Ask the chip well-chosen questions — distinguishing inputs — and keep only the keys that agree with its answers. In the second exercise a point-function block makes the chip slow to question; find another way.',
+    intro: 'Logic locking hides a circuit’s function behind a key. You hold the locked netlist and a working chip. Ask it well-chosen questions — distinguishing inputs — and keep only the keys that agree. In the second exercise a point-function block makes the chip slow to question; find another way.',
     rules: 'Your program may call oracle.netlist() freely and oracle.query(x) up to the budget, with x an integer from 0 to 31, and must return {"key": [bits]} with one bit per key input. You win when that key unlocks the chip on all 32 inputs. A query over budget, a bad input, a malformed answer, an error or a timeout stops the whole batch.',
-    runtimeHint: 'Each game runs your program again from the start, with a new secret circuit and key. Python runs in a separate worker. A game that takes longer than 4 seconds stops the worker; the next Run starts a new one.',
+    runtimeHint: 'Each game runs your program afresh, with a new secret circuit and key, in a separate Python worker. A game over 4 seconds stops the worker; the next Run starts a new one.',
     traceHint: 'The record shows, for each game, every input you queried and the chip’s answer.',
     languages: ['python'],
     classroom: {
@@ -213,9 +191,9 @@ export function mountUnlockChallenge(panel: HTMLElement): void {
         'Before running, predict how many queries the distinguishing-input loop needs on each exercise.',
         'Run the starter, the worked program and the control on both exercises. Do the results match your predictions?',
         'Explain why a wrong SARLock key is hard to catch with queries and easy to catch in the netlist.',
-        'Exhibit 05 strips the same block with no chip at all. Say what a designer would have to hide to stop both attacks.',
+        'Exhibit 05 strips the same block with no chip. Say what a designer would have to hide to stop both attacks.',
       ],
-      handIn: 'Hand in your Python program, your predictions, the measured success rates, and one paragraph on what a query can and cannot tell the foundry.',
+      handIn: 'Hand in your program, predictions, measured success rates, and a paragraph on what a query can and cannot tell the foundry.',
       link: { href: 'https://github.com/systemslibrarian/crypto-lab-logic-lock/blob/main/docs/attack-challenge.md', label: 'Instructor and student worksheet' },
     },
     defaultTrials: 16,

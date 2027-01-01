@@ -201,9 +201,7 @@ export function createUnlockGame(id: ExerciseId, platform: GamePlatform = webPla
       return {
         won,
         title: won ? 'Unlocked: the chip computes its design' : 'Still locked',
-        detail: won
-          ? `Your key ${a.key.join('')} makes the netlist compute the secret circuit on all 32 inputs, after ${used} of ${ex.budget} queries.${a.key.join('') === secret.key.join('') ? '' : ` It is not the inserted key ${secret.key.join('')}.`}`
-          : `Your key ${a.key.join('')} gives a wrong output on at least one input; the inserted key was ${secret.key.join('')}.`,
+        detail: `Key ${a.key.join('')}, inserted ${secret.key.join('')}, ${used} of ${ex.budget} queries: ${won ? 'right on all 32 inputs' : 'wrong on at least one input'}.`,
         queries: transcript.map((q) => ({ ...q })),
         record: { construction: id, queries: used, budget: ex.budget, key: a.key.join(''), inserted: secret.key.join('') },
       };
